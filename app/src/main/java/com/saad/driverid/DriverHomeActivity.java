@@ -1,5 +1,6 @@
 package com.saad.driverid;
 
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.widget.TextView;
@@ -41,7 +42,14 @@ public class DriverHomeActivity extends AppCompatActivity {
 
         MaterialButton changeDriverButton = findViewById(R.id.change_driver_button);
         changeDriverButton.setBackgroundTintList(ColorStateList.valueOf(driver.getThemeColor()));
-        // finish() closes this screen; Android shows the previous one ("Who is driving?").
-        changeDriverButton.setOnClickListener(view -> finish());
+        changeDriverButton.setOnClickListener(view -> openDriverList());
+    }
+
+    /** Opens "Who is driving?" and tells it to show the list (not the remembered driver). */
+    private void openDriverList() {
+        Intent intent = new Intent(this, SelectDriverActivity.class);
+        intent.putExtra(SelectDriverActivity.EXTRA_CHOOSE_DRIVER, true);
+        startActivity(intent);
+        finish(); // close this screen: only one of our screens is open at a time
     }
 }

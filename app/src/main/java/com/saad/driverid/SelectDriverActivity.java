@@ -8,19 +8,38 @@ import android.widget.LinearLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
+import com.saad.driverid.data.DriverRepository;
 import com.saad.driverid.model.DriverProfile;
 import com.saad.driverid.model.Profiles;
 
 /**
  * First screen: "Who is driving?" with one large button per driver.
+ * If a driver was remembered from last time, it skips straight to their home screen.
  */
 public class SelectDriverActivity extends AppCompatActivity {
+
+    /** Set to true in the Intent when the user tapped "Change driver": always show the list. */
+    public static final String EXTRA_CHOOSE_DRIVER = "choose_driver";
+
+    private DriverRepository driverRepository;
 
     // onCreate() is called by Android when the screen is created.
     // It is the Activity's "main": we set up the screen here.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        driverRepository = new DriverRepository(this);
+
+        // App start (not "Change driver"): reopen the remembered driver, if there is one.
+        boolean userWantsToChoose = getIntent().getBooleanExtra(EXTRA_CHOOSE_DRIVER, false);
+        if (!userWantsToChoose) {
+            DriverProfile lastDriver = Profiles.findById(driverRepository.getLastDriverId());
+            if (lastDriver != null) {
+                openDriverHome(lastDriver);
+                return;
+            }
+        }
+
         // Show the layout described in res/layout/activity_select_driver.xml
         setContentView(R.layout.activity_select_driver);
 
@@ -46,7 +65,10 @@ public class SelectDriverActivity extends AppCompatActivity {
         params.setMargins(dpToPx(16), 0, dpToPx(16), 0);
         button.setLayoutParams(params);
 
-        button.setOnClickListener(view -> openDriverHome(profile));
+        button.setOnClickListener(view -> {
+            driverRepository.saveLastDriverId(profile.getId());
+            openDriverHome(profile);
+        });
         return button;
     }
 
@@ -58,6 +80,9 @@ public class SelectDriverActivity extends AppCompatActivity {
         Intent intent = new Intent(this, DriverHomeActivity.class);
         intent.putExtra(DriverHomeActivity.EXTRA_DRIVER_ID, profile.getId());
         startActivity(intent);
+        // Close this screen, so "Back" from the home screen leaves the app
+        // instead of returning to the driver list.
+        finish();
     }
 
     /** Android sizes are in dp (same physical size on every screen); code needs pixels. */
