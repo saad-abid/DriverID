@@ -2,6 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- This app only runs on cars (Android Automotive OS), not on phones. -->
+    <uses-feature
+        android:name="android.hardware.type.automotive"
+        android:required="true" />
+
+    <!-- Permission to read the vehicle speed. It is a "dangerous" permission:
+         declaring it here is not enough, the user must also accept it at runtime (Day 2). -->
+    <uses-permission android:name="android.car.permission.CAR_SPEED" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"

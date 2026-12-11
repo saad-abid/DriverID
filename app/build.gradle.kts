@@ -4,6 +4,11 @@ plugins {
 
 android {
     namespace = "com.saad.driverid"
+
+    // Gives our Java code access to the car API (Car, CarPropertyManager).
+    // The library is already on the car, so it is not packed into our app.
+    useLibrary("android.car")
+
     compileSdk {
         version = release(37)
     }
