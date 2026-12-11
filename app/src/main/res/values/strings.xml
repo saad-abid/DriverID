@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">DriverID</string>
-    <string name="hello">Hello DriverID</string>
+    <string name="who_is_driving">Who is driving?</string>
+    <string name="change_driver">Change driver</string>
+    <!-- %1$s is replaced by the radio name in Java: getString(R.string.favourite_radio, name) -->
+    <string name="favourite_radio">Favourite radio: %1$s</string>
 </resources>

@@ -1,0 +1,47 @@
+package com.saad.driverid;
+
+import android.content.res.ColorStateList;
+import android.os.Bundle;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.button.MaterialButton;
+import com.saad.driverid.model.DriverProfile;
+import com.saad.driverid.model.Profiles;
+
+/**
+ * Home screen of the selected driver: welcome message, theme colour, favourite radio.
+ */
+public class DriverHomeActivity extends AppCompatActivity {
+
+    /** Key of the driver id inside the Intent that opens this screen. */
+    public static final String EXTRA_DRIVER_ID = "driver_id";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_driver_home);
+
+        // getIntent() is the Intent that opened this screen; read the driver id from it.
+        String driverId = getIntent().getStringExtra(EXTRA_DRIVER_ID);
+        DriverProfile driver = Profiles.findById(driverId);
+        if (driver == null) {
+            // Unknown driver: close this screen and go back to the driver list.
+            finish();
+            return;
+        }
+
+        TextView welcomeText = findViewById(R.id.welcome_text);
+        welcomeText.setText(driver.getWelcomeMessage());
+        welcomeText.setBackgroundColor(driver.getThemeColor());
+
+        TextView radioText = findViewById(R.id.radio_text);
+        radioText.setText(getString(R.string.favourite_radio, driver.getFavouriteRadio()));
+
+        MaterialButton changeDriverButton = findViewById(R.id.change_driver_button);
+        changeDriverButton.setBackgroundTintList(ColorStateList.valueOf(driver.getThemeColor()));
+        // finish() closes this screen; Android shows the previous one ("Who is driving?").
+        changeDriverButton.setOnClickListener(view -> finish());
+    }
+}

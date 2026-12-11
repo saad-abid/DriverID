@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Driver home screen: a coloured welcome banner, the favourite radio,
+     and a big "Change driver" button. Colours and texts are set in DriverHomeActivity. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/welcome_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="24dp"
+        android:textColor="@android:color/white"
+        android:textSize="44sp"
+        android:textStyle="bold" />
+
+    <!-- layout_weight="1": this text takes all the free space,
+         which pushes the button to the bottom of the screen. -->
+    <TextView
+        android:id="@+id/radio_text"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="24dp"
+        android:textSize="32sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/change_driver_button"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_margin="24dp"
+        android:text="@string/change_driver"
+        android:textSize="32sp" />
+
+</LinearLayout>

@@ -32,6 +32,11 @@
             </intent-filter>
         </activity>
 
+        <!-- Second screen. exported="false": only our own app can open it. -->
+        <activity
+            android:name=".DriverHomeActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
