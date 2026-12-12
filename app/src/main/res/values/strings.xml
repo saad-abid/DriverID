@@ -4,7 +4,7 @@
     <string name="change_driver">Change driver</string>
     <!-- %1$s is replaced by the radio name in Java: getString(R.string.favourite_radio, name) -->
     <string name="favourite_radio">Favourite radio: %1$s</string>
-    <string name="speed_waiting">Speed: waiting for the car…</string>
+    <string name="speed_unknown">Speed: --</string>
     <string name="speed_kmh">Speed: %1$d km/h</string>
     <string name="speed_permission_denied">Speed unavailable: permission denied. Allow it in Settings &gt; Apps &gt; DriverID.</string>
 </resources>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Driver home screen: a coloured welcome banner, the favourite radio, the live speed,
-     and a big "Change driver" button. Colours and texts are set in DriverHomeActivity. -->
+     a safety message, and a big "Change driver" button.
+     Colours and texts are set in DriverHomeActivity. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -23,16 +24,26 @@
         android:paddingTop="16dp"
         android:textSize="32sp" />
 
+    <TextView
+        android:id="@+id/speed_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="8dp"
+        android:textSize="28sp" />
+
     <!-- layout_weight="1": this text takes all the free space,
          which pushes the button to the bottom of the screen. -->
     <TextView
-        android:id="@+id/speed_text"
+        android:id="@+id/message_text"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:paddingHorizontal="24dp"
         android:paddingTop="8dp"
-        android:textSize="28sp" />
+        android:textColor="#D32F2F"
+        android:textSize="28sp"
+        android:textStyle="bold" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/change_driver_button"
